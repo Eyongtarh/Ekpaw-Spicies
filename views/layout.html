@@ -3,167 +3,69 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/attach/attach.js"></script>
-    <title>Python Terminal by Code Institute</title>
+    <title>Ekpaw Spicies | Market Sales and Profit Tracker</title>
+    <meta name="description" content="Record market day sales of garlic, leek, onion and okra, and see revenue, cost and profit straight away.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.css" integrity="sha384-Om+fFB06z8p9zBC6zwQjqhkNhdHfCGvpCtID1zVVihENcq/vryrChBisqh83cQit" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.js" integrity="sha384-tl1la/8m49Clg58pQUQ/aVOrqI9PApdEGyE3idmyAOul78ZXKgn4ya4OqUMl1l73" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/attach/attach.js" integrity="sha384-7C2gjRypbAsZ3jTOQUy3C4F37d9zDiiOq+C+BJLJxjfPzX9lD5/0zxLjT7Pk7xfA" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/fit/fit.js" integrity="sha384-iGo8TUBp1iTa3wLC07/Pv2PEpYtDmAM+fquIDFxkvOQYAFSiZyY35niviKdLl67A" crossorigin="anonymous"></script>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
-            font-family: Arial;
-        }
-
-        /**
-        * Default styles for xterm.js
-        */
-
-        .xterm {
-            font-feature-settings: "liga"0;
-            position: relative;
-            user-select: none;
-            -ms-user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .xterm.focus,
-        .xterm:focus {
-            outline: none;
-        }
-
-        .xterm .xterm-helpers {
-            position: absolute;
-            top: 0;
-            /**
-        * The z-index of the helpers must be higher than the canvases in order for
-        * IMEs to appear on top.
-        */
-            z-index: 5;
-        }
-
-        .xterm .xterm-helper-textarea {
-            padding: 0;
-            border: 0;
+            height: 100%;
             margin: 0;
-            /* Move textarea out of the screen to the far left, so that the cursor is not visible */
-            position: absolute;
-            opacity: 0;
-            left: -9999em;
-            top: 0;
-            width: 0;
-            height: 0;
-            z-index: -5;
-            /** Prevent wrapping so the IME appears against the textarea at the correct position */
-            white-space: nowrap;
-            overflow: hidden;
-            resize: none;
-        }
-
-        .xterm .composition-view {
-            /* TODO: Composition position got messed up somewhere */
-            background: #000;
-            color: #FFF;
-            display: none;
-            position: absolute;
-            white-space: nowrap;
-            z-index: 1;
-        }
-
-        .xterm .composition-view.active {
-            display: block;
-        }
-
-        .xterm .xterm-viewport {
-            /* On OS X this is required in order for the scroll bar to appear fully opaque */
             background-color: #000;
-            overflow-y: scroll;
-            cursor: default;
-            position: absolute;
-            right: 0;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            background-color: rgb(0, 0, 0);
-            width: 730px;
         }
 
-        .xterm .xterm-screen {
-            position: relative;
-        }
-
-        .xterm .xterm-screen canvas {
-            position: absolute;
-            left: 0;
-            top: 0;
-        }
-
-        .xterm .xterm-scroll-area {
-            visibility: hidden;
-        }
-
-        .xterm-char-measure-element {
-            display: inline-block;
-            visibility: hidden;
-            position: absolute;
-            top: 0;
-            left: -9999em;
-            line-height: normal;
-        }
-
-        .xterm {
-            cursor: text;
-        }
-
-        .xterm.enable-mouse-events {
-            /* When mouse events are enabled (eg. tmux), revert to the standard pointer cursor */
-            cursor: default;
-        }
-
-        .xterm.xterm-cursor-pointer {
-            cursor: pointer;
-        }
-
-        .xterm.column-select.focus {
-            /* Column selection mode */
-            cursor: crosshair;
-        }
-
-        .xterm .xterm-accessibility,
-        .xterm .xterm-message {
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            right: 0;
-            z-index: 10;
-            color: transparent;
-        }
-
-        .xterm .live-region {
-            position: absolute;
-            left: -9999px;
-            width: 1px;
-            height: 1px;
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
+            color: #fff;
+            font-family: Arial, sans-serif;
         }
 
-        .xterm-dim {
-            opacity: 0.5;
+        header {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background-color: #1f1f1f;
         }
 
-        .xterm-underline {
-            text-decoration: underline;
+        h1 {
+            margin: 0;
+            font-size: 18px;
         }
 
         button {
-            width: 200px;
-            height: 40px;
-            background-color: #E84610;
-            border: 1px solid grey;
-            color: white;
-            text-transform: uppercase;
-            margin: 10px;
+            padding: 10px 16px;
+            border: 1px solid #fff;
             border-radius: 8px;
+            background-color: #b93408;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        main {
+            flex: 1;
+            min-height: 0;
+            padding: 8px;
+        }
+
+        #terminal {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
         }
     </style>
 </head>
