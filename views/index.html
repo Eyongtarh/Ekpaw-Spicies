@@ -1,39 +1,50 @@
 <body>
-    <header>
-        <h1>Ekpaw Spicies</h1>
-        <button type="button" onclick="window.location.reload()">Restart</button>
-    </header>
-    <main>
-        <div id="terminal"></div>
-    </main>
+  <header>
+    <h1>Ekpaw Spicies</h1>
+    <button type="button" onclick="window.location.reload()">Restart</button>
+  </header>
+  <main>
+    <div id="terminal"></div>
+  </main>
 
-    <script>
-        Terminal.applyAddon(fit);
+  <script>
+    Terminal.applyAddon(fit);
 
-        var term = new Terminal({
-            fontSize: window.innerWidth < 600 ? 12 : 18
-        });
-        term.open(document.getElementById('terminal'));
-        term.fit();
-        term.writeln('Loading Ekpaw Spicies, please wait...');
-        term.writeln('');
+    var term = new Terminal({
+      fontSize: window.innerWidth < 600 ? 12 : 18,
+    });
+    term.open(document.getElementById("terminal"));
+    term.fit();
+    term.writeln("Loading Ekpaw Spicies, please wait...");
+    term.writeln("");
 
-        var protocol = location.protocol === 'https:' ? 'wss://' : 'ws://';
-        var ws = new WebSocket(protocol + location.host + '/?cols=' + term.cols + '&rows=' + term.rows);
+    var protocol = location.protocol === "https:" ? "wss://" : "ws://";
+    var ws = new WebSocket(
+      protocol + location.host + "/?cols=" + term.cols + "&rows=" + term.rows,
+    );
 
-        ws.onopen = function () {
-            new attach.attach(term, ws);
-        };
+    // Clear the loading message when the program sends its first output.
+    ws.addEventListener(
+      "message",
+      function () {
+        term.reset();
+      },
+      { once: true },
+    );
 
-        ws.onclose = function () {
-            term.writeln('');
-            term.writeln('Disconnected. Press Restart to run the program again.');
-        };
+    ws.onopen = function () {
+      new attach.attach(term, ws);
+    };
 
-        window.addEventListener('resize', function () {
-            term.fit();
-        });
+    ws.onclose = function () {
+      term.writeln("");
+      term.writeln("Disconnected. Press Restart to run the program again.");
+    };
 
-        term.focus();
-    </script>
+    window.addEventListener("resize", function () {
+      term.fit();
+    });
+
+    term.focus();
+  </script>
 </body>
