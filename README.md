@@ -88,7 +88,6 @@ The user must enter a choice in the menu section where there are three options a
 - Gspread used for reading, writing, and formatting cell ranges in googlesheets.
 - Google-auth was used for authenticate, integration andd support for Google APIs, 
   Google Application Credentials, and libraries.
-- Numpy was used for linear algebra
 - Tabulate was used to create well-formatted tables.
 - Colorama was used to add colors and styles to the project.
 
@@ -140,6 +139,15 @@ occured at any level while entering data.
 ![Testing](documentation/testing3.png)
 
 
+3. Automated tests
+
+   The tests use a fake spreadsheet, so they need no credentials:
+
+```
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
 ## Deployment
 
 * The program was deployed to [Heroku](https://dashboard.heroku.com/).
@@ -176,7 +184,7 @@ occured at any level while entering data.
 
 - Click Reveal Config Vars
 
-- Add 2 Config vars
+- Add 3 Config vars
 
 1. Key: CREDS    Value: past creds.json content
        * creds.json file content gotten from gitpod workspace. Photos below:
@@ -185,7 +193,9 @@ occured at any level while entering data.
 
 2. Key: PORT    Value: 8000
 
-Photo of the two config vars below:
+3. Key: SPREADSHEET_ID    Value: the part of the Google Sheet address between `/d/` and `/edit`
+
+Photo of the first two config vars below:
 
 ![](documentation/heroku-vars.png)
 

@@ -8,3 +8,6 @@ node_modules/
 .github/
 creds.json
 .venv
+*.log
+.pytest_cache/
+.DS_Store
