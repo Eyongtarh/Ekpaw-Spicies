@@ -1,216 +1,312 @@
-# Welcome to Ekpaw Spicies Data Automation
+# Ekpaw Spicies Data Automation
 
-[Link to Ekpaw Spicies Data Automation](https://ekpaw-spicies-e70a831cb30f.herokuapp.com/)
+Ekpaw Spicies is a Python terminal app that records market day sales in Google Sheets and works out the revenue, cost and profit or loss. It tracks four products sold by the kilogram: garlic, leek, onion and okra.
 
-This is an a data automation to calculate profit or loss in each market day given
-the total quantity of goods sold. The goods here are four different spicies sold in
-kilograms. The spicies are garlic, leek , onion, and okra.
+**[Open the live app](https://ekpaw-spicies-e70a831cb30f.herokuapp.com/)**
 
+![Main menu of the Ekpaw Spicies app](documentation/menu.png)
 
-## Features:
-The user must enter a choice in the menu section where there are three options as follows:
-- To input new data.
-- To display existing data.
-- To exit.
-* if user enters a wrong number, a wrong message will appear. Appearance of menu page is shown below:
+## Contents
 
-![](documentation/menu.png)
+- [Features](#features)
+- [How the app works](#how-the-app-works)
+- [Technologies used](#technologies-used)
+- [Google Sheet setup](#google-sheet-setup)
+- [Run the project locally](#run-the-project-locally)
+- [Testing](#testing)
+- [Deployment to Heroku](#deployment-to-heroku)
+- [Security](#security)
+- [Bugs](#bugs)
+- [Future plans](#future-plans)
+- [Credits](#credits)
+- [Acknowledgements](#acknowledgements)
 
+## Features
 
-### To input new data choice:
-1. Requesting input:
-   The user must enter the sales data for the four spicies one after the other. The value must be a positive integer
-   between 0 and 99. There is a while loop for each input and another while loop for when all inputs are collected.
-*  if user enters a wrong number, a wrong message will appear. Appearance of input page is shown below:
+The menu has three options:
 
-![](documentation/inputs.png)
- 
-- After the requested sales data is collected, it is then validated and match the sales data into the correct formate in
-  the worksheet, and update the sales worksheet with sales data. 
-- Thereafter, the cost prices and sales prices in worksheet is matched with sales data to calculate the total cost and 
-  total revenue of each spicies and updated to worksheet.
-- The profit/loss is then calculated from total revenue and total cost for each spices and updated to worksheet.
-- The sum of total profit/loss, sum of total cost, and sum of total revenue of spicies in the last market day is parse to
-  to be viewed by the user. The photo is show below:
+1. Input new data
+2. Display old data
+3. Exit
 
-![](documentation/display_to_user1.png)
-![](documentation/display_to_user2.png)
+After options 1 and 2, the app returns to the menu.
 
-2. The program then returns to menu options:
-*  if user enters a wrong value, a wrong message will appear. Same as in input new data choice.
+### Input new data
 
-### To display existing data choice:
-1. Display of data:
-   Here, The sum of total profit/loss, sum of total cost, and sum of total revenue of spicies in the last market day 
-   is displayed to the user. The data from the worksheet is also displayed in a table formate. This table data includes,
-   sales data, total cost, total revenue and profit/loss data. The display is same as the photo above.
+1. **Enter the market day.** Type a date as `YYYY-MM-DD`, or press Enter to use today. Future dates are rejected.
+2. **Confirm a repeated day.** If sales are already recorded for that date, the app asks whether you want to add another record.
+3. **Enter the quantities.** Type the kilograms sold for each product as a whole number from 0 to 99.
+4. **See the results.** The app calculates the revenue, cost and profit or loss, saves them to Google Sheets and shows the totals.
 
-2. The program then returns to menu options:
-*  if user enters a wrong value, a wrong message will appear. Same as in input new data choice.
+Example with sample prices:
+
+```text
+Enter the market day as YYYY-MM-DD, or press Enter for today:
+2026-01-31
+Enter the garlic quantity sold:
+5
+Enter the leek quantity sold:
+5
+Enter the onion quantity sold:
+5
+Enter the okra quantity sold:
+0
+Saving...
+
+Sales for 2026-01-31 saved.
+
+Totals for the last market day:
+Revenue: 32.50
+Cost: 15.00
+Total profit: 17.50
+```
+
+### Display old data
+
+This option shows the totals for the most recent record, followed by tables of all saved sales, revenue, cost and profit or loss.
 
 ### Exit
-  Here, the program shows that it has been teminated by showing program existed by inputing 3.
-* if user enters a wrong value, a wrong message will appear. Same as in input new data choice.
-  The photo is shown below:
 
-![](documentation/exit_program.png)
+This option ends the program.
 
-### Wrong message for entering wrong data:
-1. Menu:
-   The examples of wrong messages under menu options is shown below:
+![Terminal showing the message Program exited](documentation/exit_program.png)
 
-![](documentation/wrong_message1.png)
+### Input validation
 
-2. Input new data:
-   The examples of wrong messages under input new data is shown below:
+The app explains what is wrong with an invalid answer and lets the user try again.
 
-![](documentation/wrong_message2.png)
+| Input        | Accepted values                | Message for an invalid value                                                               |
+| ------------ | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| Menu choice  | 1, 2 or 3                      | `Invalid choice. Please choose 1, 2, or 3.`                                                |
+| Market day   | A valid date, today or earlier | `Enter a valid date, for example 2026-01-31.` or `The market day cannot be in the future.` |
+| Quantity     | A whole number from 0 to 99    | `Enter a whole number from 0 to 99.`                                                       |
+| Confirmation | y, yes, n or no                | `Enter y or n.`                                                                            |
 
-## Future plan
-* More calculations can be made from the sales data in respect to averages, totals, stock and so on for
-  better business decisions. Addition and deletion functions can also be introduced.
+![Error message for an invalid menu choice](documentation/wrong_message1.png)
 
-## Lucidchart
+### Reliable records
 
-   The lucidchart represents the logic of the application:
+- All four result worksheets are updated in one request, so a record cannot be partly saved.
+- Prices are checked before any sales are requested. Missing, invalid or negative prices stop the process.
+- Money is calculated with exact decimals and rounded to two decimal places.
+- If Google Sheets cannot be reached, the app shows a clear message and returns to the menu.
 
-  ![Image](documentation/lucidchart.png)
+## How the app works
 
+```mermaid
+flowchart TD
+    A([Start]) --> B[Connect to Google Sheets]
+    B --> C{Menu}
+    C -->|1| D[Read and check prices]
+    D --> E[Ask for the market day]
+    E --> F{Day already recorded?}
+    F -->|Yes| G{Add another record?}
+    G -->|No| C
+    G -->|Yes| H[Ask for four quantities]
+    F -->|No| H
+    H --> I[Calculate revenue, cost and profit]
+    I --> J[Save all worksheets in one request]
+    J --> K[Show totals]
+    K --> C
+    C -->|2| L[Show totals and saved records]
+    L --> C
+    C -->|3| M([Exit])
+```
 
-## Technologies Used
+For each product:
 
-### Languages:
+- Revenue = quantity × selling price
+- Cost = quantity × cost price
+- Profit or loss = revenue − cost
 
- - Python used to anchor the data automation and direct all application behavior
+## Technologies used
 
-### Library imports:
+### Languages
 
-- Gspread used for reading, writing, and formatting cell ranges in googlesheets.
-- Google-auth was used for authenticate, integration andd support for Google APIs, 
-  Google Application Credentials, and libraries.
-- Tabulate was used to create well-formatted tables.
-- Colorama was used to add colors and styles to the project.
+- **Python** runs the application logic.
+- **JavaScript (Node.js)** runs the web server and connects the browser to the Python program.
+- **HTML** provides the web page that holds the terminal.
 
-### Other tools:
+### Python libraries
 
-- Gitpod was used as the main tool to write and edit code.
-- Git was used for the version control of the website.
-- GitHub was used to host the code of the website.
-- Lucidchart was used to make a lucidchart for the README file.
-- Heroku was used to deploy my project.
+- **gspread** reads and updates Google Sheets.
+- **google-auth** signs in to Google with a service account.
+- **tabulate** formats the saved records as tables.
+- **colorama** adds colour to the terminal.
+- **pytest** runs the automated tests.
 
-## Bugs 
+### Node.js packages
 
-- While coding, I encountered a bug, when there is no existing data to display,
-  upon pressing 2 in menu to display current data, the program fails. Seen below:
+- **total4** serves the web page and the WebSocket connection.
+- **node-pty** runs the Python program in a terminal.
 
-![Bug](documentation/bug-python.png)
+### Tools and services
 
-* Solution: Solve this by introducing try and except statement in the display data function.
-  The photo is shown below:
+- **Git** and **GitHub** for version control and code hosting.
+- **Heroku** for deployment.
+- **Google Sheets** for data storage.
+- **Gitpod** for the original development work.
+- **Lucidchart** for the original diagram.
 
- ![Solved Bug](documentation/solved-bug.png)
+## Google Sheet setup
 
-- Function to input data for each spicies will return to the first function each time an error
-occured at any level while entering data.
+1. In [Google Cloud](https://console.cloud.google.com/), create a project and enable the Google Sheets API.
+2. Create a service account and download its JSON key.
+3. Create a Google Sheet with these six worksheets, using exactly these names:
 
-* Solution: I introduced a while loop for each spiceis input given that there was already a while loop
-  for the function that collects all the four enteries.
+   | Worksheet         | Contents                        |
+   | ----------------- | ------------------------------- |
+   | `sales`           | Quantities sold                 |
+   | `spicies_revenue` | Revenue for each product        |
+   | `spicies_cost`    | Cost for each product           |
+   | `profit_loss`     | Profit or loss for each product |
+   | `selling_prices`  | Selling price per kilogram      |
+   | `cost_prices`     | Cost price per kilogram         |
 
-## Unsolved bugs
+4. Use columns A to D for garlic, leek, onion and okra, in that order. The app writes the market day in column E of the first four worksheets.
+5. Enter one row of prices in both `selling_prices` and `cost_prices`. The app always uses the last row, so add a new row when prices change.
+6. Share the sheet with the service account email address and give it Editor access.
 
-* None.
+## Run the project locally
+
+You need Python 3.12 and Git. These commands are for macOS and Linux.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Eyongtarh/Ekpaw-Spicies.git
+   cd Ekpaw-Spicies
+   ```
+
+2. Create a virtual environment and install the packages:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+3. Save the service account key as `creds.json` in the project folder. Git ignores this file.
+
+4. Set the spreadsheet ID, which is the part of the sheet address between `/d/` and `/edit`:
+
+   ```bash
+   export SPREADSHEET_ID="your_spreadsheet_id"
+   ```
+
+5. Start the app:
+
+   ```bash
+   python run.py
+   ```
+
+To use the browser version, install Node.js, then run these commands and open `http://localhost:8000`:
+
+```bash
+npm install
+PORT=8000 node index.js
+```
 
 ## Testing
 
-1. All clear, no errors found when passing through [CI Python Linter](https://pep8ci.herokuapp.com/#).
+### Automated tests
 
-   Photo of test start and end of page below:
+The tests use a fake spreadsheet, so they need no Google credentials:
 
-
-![Testing](documentation/testing1.png)
-![Testing](documentation/testing2.png)
-
-2. Application Performance
-
-   For a visual representation of the automation's performance, you can refer to the screenshot below, 
-   captured using Lighthouse:
-
-![Testing](documentation/testing3.png)
-
-
-3. Automated tests
-
-   The tests use a fake spreadsheet, so they need no credentials:
-
-```
+```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-## Deployment
+They cover input validation, calculations, saving, repeated market days, network failures and missing or invalid settings.
 
-* The program was deployed to [Heroku](https://dashboard.heroku.com/).
-* The program can be reached by the [link](https://ekpaw-spicies-e70a831cb30f.herokuapp.com/)
+### Code style
 
-### To deploy the project to Heroku so it can be run as a remote web application
+`run.py` follows the PEP 8 style guide. You can check it with the [CI Python Linter](https://pep8ci.herokuapp.com/).
 
-- Create a Heroku account if you don't already have one here [Heroku](https://dashboard.heroku.com/).
+### Lighthouse
 
-![](documentation/heroku-account.png)
+These results were recorded in December 2024:
 
-- Create a new Heroku application on the following page here New [Heroku App](https://dashboard.heroku.com/apps):
+![Lighthouse scores: Performance 95, Accessibility 95, Best Practices 100, SEO 90](documentation/testing3.png)
 
-![](documentation/heroku-create.png)
+## Deployment to Heroku
 
-- Go to the Deploy tab
+1. Create a [Heroku account](https://signup.heroku.com/) and sign in.
 
-![](documentation/heroku-deploy1.png)
+2. Create a new app from the [Heroku dashboard](https://dashboard.heroku.com/apps).
 
-- Link your GitHub account and connect the application to the repository you created.
+   ![Creating a new Heroku app](documentation/heroku-create.png)
 
-![](documentation/heroku-github.png)
+3. Open the **Settings** tab.
 
-- Go to the Settings tab
+   ![Heroku Settings tab](documentation/heroku-setting.png)
 
-![](documentation/heroku-setting.png)
+4. Select **Add buildpack** and add these buildpacks in this order:
+   1. `heroku/python`
+   2. `heroku/nodejs`
 
-- Click "Add buildpack"
+   ![Python buildpack listed above the Node.js buildpack](documentation/heroku_buildpack.png)
 
-![](documentation/heroku_buildpack.png)
+5. Select **Reveal Config Vars** and add:
 
-- Add the Python and Node.js buildpacks in the following order
+   | Key              | Value                                                   |
+   | ---------------- | ------------------------------------------------------- |
+   | `CREDS`          | The full contents of `creds.json`                       |
+   | `PORT`           | `8000`                                                  |
+   | `SPREADSHEET_ID` | The part of the sheet address between `/d/` and `/edit` |
 
+6. Open the **Deploy** tab.
 
-- Click Reveal Config Vars
+   ![Heroku Deploy tab](documentation/heroku-deploy1.png)
 
-- Add 3 Config vars
+7. Connect your GitHub account and choose the repository.
 
-1. Key: CREDS    Value: past creds.json content
-       * creds.json file content gotten from gitpod workspace. Photos below:
+   ![Connecting a GitHub repository to Heroku](documentation/heroku-github.png)
 
-![](documentation/gitpod_creds.png)
+8. Under **Manual deploy**, select **Deploy Branch**.
 
-2. Key: PORT    Value: 8000
+   ![Heroku manual deployment](documentation/heroku-manual.png)
 
-3. Key: SPREADSHEET_ID    Value: the part of the Google Sheet address between `/d/` and `/edit`
+9. When the build finishes, select **View** to open the app.
 
-Photo of the first two config vars below:
+   ![Heroku button that opens the deployed app](documentation/heroku-view.png)
 
-![](documentation/heroku-vars.png)
+## Security
 
-- Click manual Deploy Branch
+- Never commit `creds.json` or share a screenshot of its contents.
+- Keep `CREDS` and `SPREADSHEET_ID` in environment variables or Heroku Config Vars.
+- Share only the required Google Sheet with the service account.
+- If a key is ever exposed, create a new one, update `CREDS` and delete the old key in Google Cloud.
 
-![](documentation/heroku-manual.png)
+## Bugs
 
-- Click View to launch the application inside a web page.
+### Solved
 
-![](documentation/heroku-view.png)
+**The app crashed when there was no data to display.** Choosing option 2 with no saved records stopped the program.
+
+![Error shown when there was no saved data](documentation/bug-python.png)
+
+The app now catches the problem, shows a message and returns to the menu. This screenshot shows the first version of the fix:
+
+![First version of the message for missing data](documentation/solved-bug.png)
+
+**An invalid quantity restarted the whole form.** Each product now has its own input loop, so the user only has to enter the invalid value again.
+
+### Unsolved
+
+There are no known bugs.
+
+## Future plans
+
+- Add averages, longer term totals and stock tracking.
+- Allow records to be edited and deleted.
+- Add a sign in step.
 
 ## Credits
 
-I got some help from the Love sandwiches project and course content.
+This project was guided by the Love Sandwiches project and other Code Institute course content.
 
 ## Acknowledgements
 
-- [Code Institute](https://codeinstitute.net/) tutors and Mentor:Iuliia Konovalova, for their continues support.
+Thank you to the [Code Institute](https://codeinstitute.net/) tutors and to my mentor, Iuliia Konovalova, for their continued support.
