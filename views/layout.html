@@ -6,11 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekpaw Spicies | Market Sales and Profit Tracker</title>
     <meta name="description" content="Record market day sales of garlic, leek, onion and okra, and see revenue, cost and profit straight away.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.css" integrity="sha384-Om+fFB06z8p9zBC6zwQjqhkNhdHfCGvpCtID1zVVihENcq/vryrChBisqh83cQit" crossorigin="anonymous">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.js" integrity="sha384-tl1la/8m49Clg58pQUQ/aVOrqI9PApdEGyE3idmyAOul78ZXKgn4ya4OqUMl1l73" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/attach/attach.js" integrity="sha384-7C2gjRypbAsZ3jTOQUy3C4F37d9zDiiOq+C+BJLJxjfPzX9lD5/0zxLjT7Pk7xfA" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/fit/fit.js" integrity="sha384-iGo8TUBp1iTa3wLC07/Pv2PEpYtDmAM+fquIDFxkvOQYAFSiZyY35niviKdLl67A" crossorigin="anonymous"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b93408'/%3E%3Cpath d='M11 8h11v4h-7v2h6v4h-6v2h7v4H11z' fill='%23fff'/%3E%3C/svg%3E">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/xterm.min.js" integrity="sha384-tl1la/8m49Clg58pQUQ/aVOrqI9PApdEGyE3idmyAOul78ZXKgn4ya4OqUMl1l73" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/attach/attach.js" integrity="sha384-7C2gjRypbAsZ3jTOQUy3C4F37d9zDiiOq+C+BJLJxjfPzX9lD5/0zxLjT7Pk7xfA" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xterm/3.14.5/addons/fit/fit.js" integrity="sha384-iGo8TUBp1iTa3wLC07/Pv2PEpYtDmAM+fquIDFxkvOQYAFSiZyY35niviKdLl67A" crossorigin="anonymous"></script>
     <style>
+        /* xterm.js 3.14.5 styles, inlined so they do not block rendering.
+           Copyright (c) 2014 The xterm.js authors, MIT License.
+           Update them whenever the xterm.js version changes. */
+        .xterm{font-feature-settings:"liga" 0;position:relative;user-select:none;-ms-user-select:none;-webkit-user-select:none}
+        .xterm.focus,.xterm:focus{outline:0}
+        .xterm .xterm-helpers{position:absolute;top:0;z-index:10}
+        .xterm .xterm-helper-textarea{position:absolute;opacity:0;left:-9999em;top:0;width:0;height:0;z-index:-10;white-space:nowrap;overflow:hidden;resize:none}
+        .xterm .composition-view{background:#000;color:#fff;display:none;position:absolute;white-space:nowrap;z-index:1}
+        .xterm .composition-view.active{display:block}
+        .xterm .xterm-viewport{background-color:#000;overflow-y:scroll;cursor:default;position:absolute;right:0;left:0;top:0;bottom:0}
+        .xterm .xterm-screen{position:relative}
+        .xterm .xterm-screen canvas{position:absolute;left:0;top:0}
+        .xterm .xterm-scroll-area{visibility:hidden}
+        .xterm-char-measure-element{display:inline-block;visibility:hidden;position:absolute;top:0;left:-9999em;line-height:normal}
+        .xterm{cursor:text}
+        .xterm.enable-mouse-events{cursor:default}
+        .xterm.xterm-cursor-pointer{cursor:pointer}
+        .xterm.column-select.focus{cursor:crosshair}
+        .xterm .xterm-accessibility,.xterm .xterm-message{position:absolute;left:0;top:0;bottom:0;right:0;z-index:100;color:transparent}
+        .xterm .live-region{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+        .xterm-dim{opacity:.5}
+        .xterm-underline{text-decoration:underline}
+
+        /* Page styles */
         * {
             box-sizing: border-box;
         }

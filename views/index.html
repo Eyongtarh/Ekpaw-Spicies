@@ -8,43 +8,46 @@
   </main>
 
   <script>
-    Terminal.applyAddon(fit);
+    // The xterm.js files are deferred, so wait until they have loaded.
+    document.addEventListener("DOMContentLoaded", function () {
+      Terminal.applyAddon(fit);
 
-    var term = new Terminal({
-      fontSize: window.innerWidth < 600 ? 12 : 18,
-    });
-    term.open(document.getElementById("terminal"));
-    term.fit();
-    term.writeln("Loading Ekpaw Spicies, please wait...");
-    term.writeln("");
-
-    var protocol = location.protocol === "https:" ? "wss://" : "ws://";
-    var ws = new WebSocket(
-      protocol + location.host + "/?cols=" + term.cols + "&rows=" + term.rows,
-    );
-
-    // Clear the loading message when the program sends its first output.
-    ws.addEventListener(
-      "message",
-      function () {
-        term.reset();
-      },
-      { once: true },
-    );
-
-    ws.onopen = function () {
-      new attach.attach(term, ws);
-    };
-
-    ws.onclose = function () {
-      term.writeln("");
-      term.writeln("Disconnected. Press Restart to run the program again.");
-    };
-
-    window.addEventListener("resize", function () {
+      var term = new Terminal({
+        fontSize: window.innerWidth < 600 ? 12 : 18,
+      });
+      term.open(document.getElementById("terminal"));
       term.fit();
-    });
+      term.writeln("Loading Ekpaw Spicies, please wait...");
+      term.writeln("");
 
-    term.focus();
+      var protocol = location.protocol === "https:" ? "wss://" : "ws://";
+      var ws = new WebSocket(
+        protocol + location.host + "/?cols=" + term.cols + "&rows=" + term.rows,
+      );
+
+      // Clear the loading message when the program sends its first output.
+      ws.addEventListener(
+        "message",
+        function () {
+          term.reset();
+        },
+        { once: true },
+      );
+
+      ws.onopen = function () {
+        new attach.attach(term, ws);
+      };
+
+      ws.onclose = function () {
+        term.writeln("");
+        term.writeln("Disconnected. Press Restart to run the program again.");
+      };
+
+      window.addEventListener("resize", function () {
+        term.fit();
+      });
+
+      term.focus();
+    });
   </script>
 </body>
